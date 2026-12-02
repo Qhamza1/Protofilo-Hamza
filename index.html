@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hamza Yousrey | Frontend Developer</title>
+<meta name="description" content="Hamza Yousrey is a frontend developer from Egypt building fast, readable websites with plain HTML, CSS and JavaScript. See live projects and get in touch.">
+<meta name="author" content="Hamza Yousrey">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+
+<!-- Open Graph / social preview. Replace YOUR-DOMAIN with your real Vercel domain (absolute URLs are required for og:image). -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hamza Yousrey | Frontend Developer">
+<meta property="og:description" content="Frontend developer building fast, readable websites with plain HTML, CSS and JavaScript. Live projects inside.">
+<meta property="og:image" content="https://Protofilo-Hamza.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hamza Yousrey, frontend developer: I build sites people actually use.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hamza Yousrey | Frontend Developer">
+<meta name="twitter:description" content="Frontend developer building fast, readable websites with plain HTML, CSS and JavaScript.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN/og.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23d7ff3f'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="inter-700.woff" as="font" type="font/woff" crossorigin>
+<script>
+/* set language + direction before first paint (saved choice, or ?lang=ar / ?lang=en) */
+(function(){var d=document.documentElement,l='en';d.classList.add('js');
+try{var q=/[?&]lang=(ar|en)/.exec(location.search);l=q?q[1]:(localStorage.getItem('hy-lang')||'en')}catch(e){}
+if(l!=='ar')l='en';d.lang=l;d.dir=l==='ar'?'rtl':'ltr';
+/* Arabic font (Aref Ruqaa, calligraphic; Tajawal as fallback): fetched only when Arabic is shown */
+window.hyFont=function(){if(window.hyFontOn)return;window.hyFontOn=1;
+var h=document.head,a=document.createElement('link');a.rel='preconnect';a.href='https://fonts.googleapis.com';h.appendChild(a);
+var b=document.createElement('link');b.rel='preconnect';b.href='https://fonts.gstatic.com';b.crossOrigin='';h.appendChild(b);
+var c=document.createElement('link');c.rel='stylesheet';c.href='https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap';h.appendChild(c)};
+if(l==='ar')window.hyFont()})();
+</script>
+<style>
+@font-face{font-family:"Inter";src:url(inter-400.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url(inter-700.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0b0c;--fg:#f2f0ea;--mute:#8d8a83;--line:#242426;--acc:#d7ff3f;--pad:5vw;--nav:64px;--dir:1}
+html[dir=rtl]{--dir:-1}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--nav)}
+body{background:var(--bg);color:var(--fg);font-family:Inter,"Segoe UI","Noto Sans Arabic","Geeza Pro","SF Arabic",Tahoma,system-ui,-apple-system,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+img{max-width:100%}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+a,button{touch-action:manipulation;-webkit-touch-callout:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* keyboard focus (only for keyboard, never after a tap) */
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
+.skip{position:fixed;inset-inline-start:12px;top:-60px;z-index:100;background:var(--acc);color:#0b0b0c;padding:10px 16px;border-radius:8px;font-weight:700;transition:top .15s}
+.skip:focus{top:12px;outline-offset:2px}
+
+/* Arabic typography: no letter-spacing (it breaks joined letters), roomier lines */
+html[lang=ar] *{letter-spacing:normal!important}
+html[lang=ar] .brand{letter-spacing:.06em!important}
+html[lang=ar] body{line-height:1.8;font-family:Inter,"Aref Ruqaa","Tajawal","Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] .nav .btn,html[lang=ar] .nav .lang{font-family:Inter,"Aref Ruqaa","Tajawal","Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;font-synthesis:none}
+html[lang=ar] .nav .lang[lang=en]{font-family:Inter,sans-serif}
+html[lang=ar] h1,html[lang=ar] h2{line-height:1.45}
+html[lang=ar] .hero h1{font-size:clamp(34px,7.4vw,112px)}
+html[lang=ar] .hero h1 span{white-space:normal}
+html[lang=ar] .title h2{line-height:1.15}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 var(--pad);background:rgba(11,11,12,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
+.nav .brand{font-weight:700;letter-spacing:.06em;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nav-r{display:flex;align-items:center;gap:8px;flex:none}
+.nav .btn,.nav .lang{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid rgba(242,240,234,.7);border-radius:99px;padding:0 18px;background:none;color:inherit;font:inherit;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.nav .lang{border-color:#3a3a3d;padding:0 14px}
+.nav .btn:hover,.nav .lang:hover{background:var(--acc);border-color:var(--acc);color:#0b0b0c}
+@media (max-width:420px){.nav{font-size:13px}.nav .btn{padding:0 13px}.nav .lang{padding:0 11px}.nav .brand{letter-spacing:.02em}}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--nav) + 40px) var(--pad) 8vh}
+.hero small{display:block;color:var(--mute);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(42px,8.2vw,132px);line-height:.96;letter-spacing:-.04em;font-weight:700}
+.hero h1 span{color:var(--acc);white-space:nowrap}
+.hero p{max-width:520px;color:var(--mute);margin-top:32px;font-size:clamp(16px,1.3vw,18px)}
+
+/* hero project index */
+.hero-art{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:0;padding:clamp(16px,3vh,40px) 0 clamp(24px,4vh,48px)}
+.hero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;max-width:600px}
+.card{display:block;min-width:0;border-radius:10px}
+.card .thumb{position:relative;display:block;aspect-ratio:16/10;border:1px solid #2c2c2f;border-radius:10px;overflow:hidden;background:#000;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s}
+.card .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.card .cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:8px;font-size:13px;color:var(--mute)}
+.card .cap b{color:var(--acc);font-weight:700}
+.card .cap strong{color:var(--fg);font-weight:400}
+.card .cap em{font-style:normal}
+.card:nth-child(even){margin-top:22px}
+.card:hover .thumb{transform:translateY(-4px);border-color:var(--acc)}
+@media (max-width:560px){.hero-grid{gap:10px 12px}.card .cap em{display:none}.card:nth-child(even){margin-top:14px}.card .cap{font-size:12.5px;margin-top:6px}}
+@media (min-width:1000px){
+  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:5vw;align-items:end}
+  .hero-art{grid-column:2;grid-row:1;align-self:center;padding:0}
+  .hero-text{grid-column:1;grid-row:1}
+  .hero h1{font-size:clamp(56px,6.6vw,108px)}
+  html[lang=ar] .hero h1{font-size:clamp(48px,5.8vw,96px)}
+  .hero-grid{gap:18px;max-width:600px}
+  .card:nth-child(even){margin-top:30px}
+  .card .cap{font-size:14px}
+}
+
+/* placeholder shown until a real screenshot exists */
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8%;background:radial-gradient(120% 90% at 50% 0%,#1f1f22 0%,#0e0e10 70%);color:var(--fg)}
+.ph strong{font-size:clamp(15px,2.6vw,32px);letter-spacing:-.02em;line-height:1.1}
+.ph span{font-size:clamp(9px,1.1vw,13px);color:var(--mute);direction:ltr}
+.card .ph strong{font-size:clamp(13px,2vw,22px)}
+.card .ph span{display:none}
+.phone .ph strong{font-size:clamp(10px,1.5vw,16px)}
+
+/* marquee (always left-to-right) */
+.marquee{direction:ltr;border-block:1px solid var(--line);overflow:hidden;padding:18px 0}
+.mq-track{display:flex;width:max-content;animation:mq 32s linear infinite}
+.mq-track>div{display:flex;align-items:center;white-space:nowrap;font-size:clamp(22px,3vw,40px);color:var(--mute)}
+.mq-track em{font-style:normal;color:var(--fg);margin:0 28px}
+.mq-track b{font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.label{padding:12vh var(--pad) 4vh;color:var(--mute);font-size:14px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
+
+/* projects: static layout first (no JS, reduced motion, short screens) */
+.proj{position:relative;border-top:1px solid var(--line)}
+.stage{--t:0;--enter:1;--e2:1;--pan:0;--txt:1;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(280px,30%) minmax(0,1fr);column-gap:5vw;align-items:center;align-content:center;padding:12vh var(--pad)}
+.bgnum{position:absolute;inset-inline-end:1vw;top:50%;transform:translate3d(calc((var(--t) - .5) * -8vw * var(--dir)),-50%,0);font-size:clamp(200px,32vw,520px);font-weight:700;color:rgba(255,255,255,.035);line-height:1;user-select:none;pointer-events:none;direction:ltr}
+.shots{position:relative;z-index:1;grid-column:2;grid-row:1;width:100%;max-width:860px;justify-self:end;margin-bottom:9%}
+.title{position:relative;z-index:2;grid-column:1;grid-row:1;max-width:480px;opacity:var(--txt);transform:translate3d(0,calc((1 - var(--txt)) * 18px),0)}
+.kicker{color:var(--mute);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.title h2{font-size:clamp(34px,4.6vw,72px);letter-spacing:-.03em;line-height:1}
+.desc{color:var(--mute);margin:16px 0;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags li{border:1px solid #3a3a3d;border-radius:99px;padding:4px 12px;font-size:13px;color:#cfcdc6}
+.visit{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;color:var(--acc);border-bottom:1px solid var(--acc);transition:gap .2s}
+.visit:hover{gap:14px}
+.arr::before{content:"\2192"}
+html[dir=rtl] .arr::before{content:"\2190"}
+
+.desk{border:1px solid #333;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 40px 120px rgba(0,0,0,.65);transform-origin:50% 100%;transform:translate3d(calc((1 - var(--enter)) * 14% * var(--dir)),calc((1 - var(--enter)) * 6vh),0) scale(calc(.9 + var(--enter) * .1)) rotate(calc((1 - var(--enter)) * 2.5deg * var(--dir)));opacity:calc(var(--enter) * 2)}
+.desk .bar{height:28px;background:#18181a;display:flex;gap:6px;align-items:center;padding:0 12px}
+.desk .bar i{width:9px;height:9px;border-radius:50%;background:#444}
+.phone{position:absolute;z-index:2;inset-inline-end:-2%;bottom:-11%;width:21%;border:5px solid #1c1c1e;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.8);transform:translate3d(0,calc((1 - var(--e2)) * 38vh),0) rotate(calc((1 - var(--e2)) * -5deg * var(--dir)));opacity:calc(var(--e2) * 3)}
+.screen{position:relative;overflow:hidden}
+.desk .screen{aspect-ratio:1440/620;--range:31.1%}   /* 1 - 620/900 */
+.phone .screen{aspect-ratio:390/700;--range:17.1%}   /* 1 - 700/844 */
+.screen img{display:block;width:100%;height:auto;transform:translate3d(0,calc(var(--pan) * var(--range) * -1),0);will-change:transform}
+.bar-p{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;height:2px;background:var(--line);z-index:3}
+.bar-p i{display:block;height:100%;background:var(--acc);transform:scaleX(var(--t));transform-origin:left}
+html[dir=rtl] .bar-p i{transform-origin:right}
+
+/* pinned scroll-driven mode: only with motion allowed and enough screen height */
+@media (prefers-reduced-motion:no-preference) and (min-height:560px){
+  html.js .proj{height:250vh;height:250svh;border-top:0}
+  html.js .stage{position:sticky;top:0;height:100vh;height:100svh;padding:calc(var(--nav) + 12px) var(--pad) 56px}
+  html.js .desk,html.js .phone,html.js .title{will-change:transform,opacity}
+  html.js .proj+.proj .stage{border-top:1px solid var(--line)}
+}
+
+/* tablet and phone: devices on top, text below */
+@media (max-width:999px){
+  .stage{grid-template-columns:minmax(0,1fr);row-gap:clamp(20px,5vh,40px);padding-block:10vh}
+  .shots,.title{grid-column:1;justify-self:center;width:100%}
+  .shots{grid-row:1;max-width:640px;margin-bottom:12%}
+  .title{grid-row:2;max-width:640px}
+  .phone{width:25%;bottom:-16%;inset-inline-end:0}
+  .bgnum{inset-inline-end:-2vw;top:36%}
+}
+@media (max-width:560px){
+  :root{--pad:20px}
+  .shots{margin-bottom:21%}
+  .phone{width:29%;bottom:-27%;border-width:4px;border-radius:16px}
+  .title h2{font-size:clamp(30px,9vw,40px)}
+  .desc{font-size:14px;margin:10px 0}
+  .tags li{font-size:12px;padding:3px 10px}
+  .visit{margin-top:6px}
+}
+@media (max-height:720px) and (max-width:999px){.tags{display:none}}
+
+/* facts + about */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);margin:0 var(--pad);border:1px solid var(--line)}
+.facts div{background:var(--bg);padding:32px}
+.facts h3{font-size:14px;color:var(--mute);font-weight:400;margin-bottom:10px}
+.facts p{font-size:19px}
+.about{padding:16vh var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.about h2{font-size:clamp(30px,4.4vw,64px);letter-spacing:-.03em;line-height:1.05}
+.about p{color:var(--mute);font-size:19px}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.skills li{border:1px solid #3a3a3d;border-radius:99px;padding:8px 18px;color:var(--fg);font-size:15px}
+@media (max-width:800px){.about{grid-template-columns:1fr;gap:28px;padding-block:12vh}.about p{font-size:17px}}
+
+/* contact */
+footer{padding:16vh var(--pad) 6vh;border-top:1px solid var(--line)}
+footer h2{font-size:clamp(38px,8.2vw,132px);letter-spacing:-.04em;line-height:1}
+footer h2 span{color:var(--acc)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:44px;max-width:1100px}
+.pill{display:flex;align-items:center;gap:14px;min-height:68px;min-width:0;padding:12px 18px;border:1px solid #2c2c2f;border-radius:14px;transition:border-color .25s,background .25s}
+.pill:hover{border-color:var(--acc);background:rgba(215,255,63,.04)}
+.pill svg{width:26px;height:26px;flex:none;color:var(--acc)}
+.pill .t{min-width:0}
+.pill small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.pill .h{display:block;direction:ltr;unicode-bidi:isolate;text-align:start;font-size:16px;overflow-wrap:anywhere}
+html[dir=rtl] .pill .h{text-align:right}
+.copy{min-height:44px;margin-top:14px;padding:0 18px;border:1px solid #3a3a3d;border-radius:99px;background:none;color:var(--fg);font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s}
+.copy:hover{border-color:var(--acc)}
+.copy[hidden]{display:none}
+footer>small{display:block;margin-top:60px;color:var(--mute)}
+
+/* reveal on scroll */
+html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.on{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mq-track{animation:none}
+  html.js .rv{opacity:1;transform:none;transition:none}
+  .visit,.nav .btn,.nav .lang,.pill,.copy,.card .thumb{transition:none}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#work" data-i18n="skip">Skip to projects</a>
+
+<header class="nav">
+  <a class="brand" href="#top">HAMZA YOUSREY</a>
+  <div class="nav-r">
+    <button class="lang" type="button" id="lang" lang="ar" aria-label="Switch to Arabic">العربية</button>
+    <a class="btn" href="#contact" data-i18n="nav.cta">Get in touch</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-art" role="group" aria-label="Projects">
+    <div class="hero-grid">
+      <a class="card rv" style="transition-delay:0.00s" href="#project-01" data-go><span class="thumb"><img src="of-d-800.webp" width="800" height="500" decoding="async" alt=""></span><span class="cap"><b>01</b><strong>Onefournine</strong><em data-i18n="p01.kind">Online store</em></span></a>
+      <a class="card rv" style="transition-delay:0.07s" href="#project-02" data-go><span class="thumb"><img src="tp-d-800.webp" width="800" height="500" decoding="async" alt=""></span><span class="cap"><b>02</b><strong>Torped</strong><em data-i18n="p02.kind">Restaurant menu</em></span></a>
+      <a class="card rv" style="transition-delay:0.14s" href="#project-03" data-go><span class="thumb"><img src="gc-d-800.webp" width="800" height="500" decoding="async" alt=""></span><span class="cap"><b>03</b><strong>Grand Cafe</strong><em data-i18n="p03.kind">Concept</em></span></a>
+      <a class="card rv" style="transition-delay:0.21s" href="#project-04" data-go><span class="thumb"><img src="hp-d-800.webp" width="800" height="500" decoding="async" alt=""></span><span class="cap"><b>04</b><strong>Hamza Payment</strong><em data-i18n="p04.kind">Studio site</em></span></a>
+      <a class="card rv" style="transition-delay:0.28s" href="#project-05" data-go><span class="thumb"><img src="lz-d-800.webp" width="800" height="500" decoding="async" alt=""></span><span class="cap"><b>05</b><strong>Lazord Menu</strong><em data-i18n="p05.kind">Concept</em></span></a>
+      <a class="card rv" style="transition-delay:0.35s" href="#project-06" data-go><span class="thumb"><img src="tm-d-800.webp" width="800" height="500" decoding="async" alt=""></span><span class="cap"><b>06</b><strong>Talya Mital</strong><em data-i18n="p06.kind">Business site</em></span></a>
+    </div>
+  </div>
+  <div class="hero-text">
+    <small data-i18n="hero.small">Frontend Developer &middot; Egypt</small>
+    <h1 data-i18n="hero.h1">I build sites<br>people <span>actually use.</span></h1>
+    <p data-i18n="hero.p">HTML, CSS and JavaScript. Live projects, from a streetwear store to a restaurant menu to a payment flow.</p>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track"><div><em>HTML</em><b>&bull;</b><em>CSS</em><b>&bull;</b><em>JavaScript</em><b>&bull;</b><em>Responsive</em><b>&bull;</b><em>Arabic RTL</em><b>&bull;</b><em>Vercel</em><b>&bull;</b><em>UI/UX</em><b>&bull;</b><em>HTML</em><b>&bull;</b><em>CSS</em><b>&bull;</b><em>JavaScript</em><b>&bull;</b><em>Responsive</em><b>&bull;</b><em>Arabic RTL</em><b>&bull;</b><em>Vercel</em><b>&bull;</b><em>UI/UX</em><b>&bull;</b></div><div aria-hidden="true"><em>HTML</em><b>&bull;</b><em>CSS</em><b>&bull;</b><em>JavaScript</em><b>&bull;</b><em>Responsive</em><b>&bull;</b><em>Arabic RTL</em><b>&bull;</b><em>Vercel</em><b>&bull;</b><em>UI/UX</em><b>&bull;</b><em>HTML</em><b>&bull;</b><em>CSS</em><b>&bull;</b><em>JavaScript</em><b>&bull;</b><em>Responsive</em><b>&bull;</b><em>Arabic RTL</em><b>&bull;</b><em>Vercel</em><b>&bull;</b><em>UI/UX</em><b>&bull;</b></div></div></div>
+
+<h2 class="label" id="work" data-i18n="label">Selected work (6)</h2>
+
+<section class="proj" id="project-01" data-p aria-labelledby="p01">
+  <div class="stage">
+    <div class="bgnum" aria-hidden="true">01</div>
+    <div class="shots">
+      <div class="desk">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="screen"><img src="of-d.webp" srcset="of-d-800.webp 800w, of-d.webp 1440w" sizes="(max-width:999px) 92vw, 760px" width="1440" height="900" loading="lazy" decoding="async" alt="Onefournine website, desktop view: a black gift box with the brand logo on a dark, smoky background" data-i18n-alt="p01.alt_d"></div>
+      </div>
+      <div class="phone"><div class="screen"><img src="of-m.webp" width="390" height="844" loading="lazy" decoding="async" alt="Onefournine website, mobile view" data-i18n-alt="p01.alt_m"></div></div>
+    </div>
+    <div class="title">
+      <p class="kicker">01 / 06 &middot; <span data-i18n="p01.kind">Online store</span></p>
+      <h2 id="p01">Onefournine</h2>
+      <p class="desc" data-i18n="p01.desc">Online store for a graduating-class hoodie brand. Arabic-first, with name printing, three payment options and a WhatsApp order flow.</p>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li data-i18n="tag.rtl---arabic">RTL / Arabic</li><li data-i18n="tag.e-commerce">E-commerce</li></ul>
+      <a class="visit" href="https://onefournine.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="p01.cta">Live site</span> <span class="arr" aria-hidden="true"></span><span class="sr" data-i18n="sr.newtab"> (opens in a new tab)</span></a>
+    </div>
+    <div class="bar-p" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+<section class="proj" id="project-02" data-p aria-labelledby="p02">
+  <div class="stage">
+    <div class="bgnum" aria-hidden="true">02</div>
+    <div class="shots">
+      <div class="desk">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="screen"><img src="tp-d.webp" srcset="tp-d-800.webp 800w, tp-d.webp 1440w" sizes="(max-width:999px) 92vw, 760px" width="1440" height="900" loading="lazy" decoding="async" alt="Torped website, desktop view: red and black landing page with the headline Terminate your hunger" data-i18n-alt="p02.alt_d"></div>
+      </div>
+      <div class="phone"><div class="screen"><img src="tp-m.webp" width="390" height="844" loading="lazy" decoding="async" alt="Torped website, mobile view" data-i18n-alt="p02.alt_m"></div></div>
+    </div>
+    <div class="title">
+      <p class="kicker">02 / 06 &middot; <span data-i18n="p02.kind">Restaurant menu</span></p>
+      <h2 id="p02">Torped</h2>
+      <p class="desc" data-i18n="p02.desc">Menu website for a restaurant client. Bold red and black identity, bilingual Arabic and English menu with ingredients, sizes and prices.</p>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li data-i18n="tag.bilingual">Bilingual</li><li data-i18n="tag.client-work">Client work</li></ul>
+      <a class="visit" href="https://torped.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="p02.cta">Live site</span> <span class="arr" aria-hidden="true"></span><span class="sr" data-i18n="sr.newtab"> (opens in a new tab)</span></a>
+    </div>
+    <div class="bar-p" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+<section class="proj" id="project-03" data-p aria-labelledby="p03">
+  <div class="stage">
+    <div class="bgnum" aria-hidden="true">03</div>
+    <div class="shots">
+      <div class="desk">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="screen"><img src="gc-d.webp" srcset="gc-d-800.webp 800w, gc-d.webp 1440w" sizes="(max-width:999px) 92vw, 760px" width="1440" height="900" loading="lazy" decoding="async" alt="Grand Cafe concept, desktop view: dark Arabic menu with search and drink categories" data-i18n-alt="p03.alt_d"></div>
+      </div>
+      <div class="phone"><div class="screen"><img src="gc-m.webp" width="390" height="844" loading="lazy" decoding="async" alt="Grand Cafe concept, mobile view: Arabic menu with categories and product photos" data-i18n-alt="p03.alt_m"></div></div>
+    </div>
+    <div class="title">
+      <p class="kicker">03 / 06 &middot; <span data-i18n="p03.kind">Concept</span></p>
+      <h2 id="p03">Grand Cafe</h2>
+      <p class="desc" data-i18n="p03.desc">Concept: a digital menu for a caf&eacute; complex. Arabic and English, dark calm theme, categories with product photos and search. Built on my own as a pitch, not a paid client project.</p>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li data-i18n="tag.bilingual">Bilingual</li><li data-i18n="tag.concept">Concept</li></ul>
+      <a class="visit" href="https://grandcafe.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="p03.cta">Live concept</span> <span class="arr" aria-hidden="true"></span><span class="sr" data-i18n="sr.newtab"> (opens in a new tab)</span></a>
+    </div>
+    <div class="bar-p" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+<section class="proj" id="project-04" data-p aria-labelledby="p04">
+  <div class="stage">
+    <div class="bgnum" aria-hidden="true">04</div>
+    <div class="shots">
+      <div class="desk">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="screen"><img src="hp-d.webp" srcset="hp-d-800.webp 800w, hp-d.webp 1440w" sizes="(max-width:999px) 92vw, 760px" width="1440" height="900" loading="lazy" decoding="async" alt="Hamza Payment website, desktop view: gold on black Arabic landing page for custom e-invitations" data-i18n-alt="p04.alt_d"></div>
+      </div>
+      <div class="phone"><div class="screen"><img src="hp-m.webp" width="390" height="844" loading="lazy" decoding="async" alt="Hamza Payment website, mobile view" data-i18n-alt="p04.alt_m"></div></div>
+    </div>
+    <div class="title">
+      <p class="kicker">04 / 06 &middot; <span data-i18n="p04.kind">Studio site</span></p>
+      <h2 id="p04">Hamza Payment</h2>
+      <p class="desc" data-i18n="p04.desc">Studio site for custom e-invitations. Four packages from 499 to 1,499 EGP, order summary, payment method choice and receipt upload for manual review. Arabic RTL, gold on black.</p>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li data-i18n="tag.rtl---arabic">RTL / Arabic</li><li data-i18n="tag.payments-flow">Payments flow</li></ul>
+      <a class="visit" href="https://hamza-payment.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="p04.cta">Live site</span> <span class="arr" aria-hidden="true"></span><span class="sr" data-i18n="sr.newtab"> (opens in a new tab)</span></a>
+    </div>
+    <div class="bar-p" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+<section class="proj" id="project-05" data-p aria-labelledby="p05">
+  <div class="stage">
+    <div class="bgnum" aria-hidden="true">05</div>
+    <div class="shots">
+      <div class="desk">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="screen"><img src="lz-d.webp" srcset="lz-d-800.webp 800w, lz-d.webp 1440w" sizes="(max-width:999px) 92vw, 760px" width="1440" height="900" loading="lazy" decoding="async" alt="Lazord Menu concept, desktop view: dark coffee menu with an iced coffee photo, a search bar, featured drinks and category cards" data-i18n-alt="p05.alt_d"></div>
+      </div>
+      <div class="phone"><div class="screen"><img src="lz-m.webp" width="390" height="844" loading="lazy" decoding="async" alt="Lazord Menu concept, mobile view: iced coffee banner, search, featured drinks and category cards with item counts" data-i18n-alt="p05.alt_m"></div></div>
+    </div>
+    <div class="title">
+      <p class="kicker">05 / 06 &middot; <span data-i18n="p05.kind">Concept</span></p>
+      <h2 id="p05">Lazord Menu</h2>
+      <p class="desc" data-i18n="p05.desc">Concept: a digital menu for Lazord Coffee in Kafr El Sheikh. Arabic and English, search, a featured items row and drink categories with item counts. Built on my own as a pitch, not a paid client project.</p>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li data-i18n="tag.bilingual">Bilingual</li><li data-i18n="tag.concept">Concept</li></ul>
+      <a class="visit" href="https://lazord-menu.vercel.app/?v=2" target="_blank" rel="noopener noreferrer"><span data-i18n="p05.cta">Live concept</span> <span class="arr" aria-hidden="true"></span><span class="sr" data-i18n="sr.newtab"> (opens in a new tab)</span></a>
+    </div>
+    <div class="bar-p" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+<section class="proj" id="project-06" data-p aria-labelledby="p06">
+  <div class="stage">
+    <div class="bgnum" aria-hidden="true">06</div>
+    <div class="shots">
+      <div class="desk">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="screen"><img src="tm-d.webp" srcset="tm-d-800.webp 800w, tm-d.webp 1440w" sizes="(max-width:999px) 92vw, 760px" width="1440" height="900" loading="lazy" decoding="async" alt="Talya Mital website, desktop view: dark Arabic page with a navigation bar, a scrolling ticker and an intro video player" data-i18n-alt="p06.alt_d"></div>
+      </div>
+      <div class="phone"><div class="screen"><img src="tm-m.webp" width="390" height="844" loading="lazy" decoding="async" alt="Talya Mital website, mobile view: Arabic header, ticker and an intro video player" data-i18n-alt="p06.alt_m"></div></div>
+    </div>
+    <div class="title">
+      <p class="kicker">06 / 06 &middot; <span data-i18n="p06.kind">Business site</span></p>
+      <h2 id="p06">Talya Mital</h2>
+      <p class="desc" data-i18n="p06.desc">Website for an aluminium kitchens workshop. Arabic RTL, with a scrolling ticker, an intro video and sections for materials, kitchen solutions, a work gallery, reviews and contact.</p>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li data-i18n="tag.rtl---arabic">RTL / Arabic</li><li data-i18n="tag.client-work">Client work</li></ul>
+      <a class="visit" href="https://talya-mital.vercel.app" target="_blank" rel="noopener noreferrer"><span data-i18n="p06.cta">Live site</span> <span class="arr" aria-hidden="true"></span><span class="sr" data-i18n="sr.newtab"> (opens in a new tab)</span></a>
+    </div>
+    <div class="bar-p" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="rv"><h3 data-i18n="f1.h">Approach</h3><p data-i18n="f1.p">Mobile-first, readable, fast to load.</p></div>
+  <div class="rv" style="transition-delay:.08s"><h3 data-i18n="f2.h">Stack</h3><p data-i18n="f2.p">HTML, CSS, JavaScript. Deployed on Vercel.</p></div>
+  <div class="rv" style="transition-delay:.16s"><h3 data-i18n="f3.h">Languages</h3><p data-i18n="f3.p">Arabic and English, RTL layouts included.</p></div>
+</div>
+
+<section class="about" aria-labelledby="about-h">
+  <h2 class="rv" id="about-h" data-i18n="about.h">Frontend developer who ships.</h2>
+  <div class="rv">
+    <p data-i18n="about.p">I design and build websites end to end: layout, interaction, responsive behavior and deployment. My work is live, so I care about how it loads, how it reads on a phone and how easy it is to order or find something.</p>
+    <ul class="skills"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li data-i18n="skill.resp">Responsive design</li><li>UI/UX</li><li>Git &amp; GitHub</li><li>Vercel</li></ul>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <h2 data-i18n="contact.h">Let&rsquo;s build <span>something.</span></h2>
+  <div class="contact">
+    <a class="pill" href="mailto:hvmzah7m@gmail.com?subject=Hello%20Hamza">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 7.8 8.2 6 8.2-6"/></svg>
+      <span class="t"><small data-i18n="pill.email">Email</small><span class="h">hvmzah7m@gmail.com</span></span>
+    </a>
+    <a class="pill" href="https://github.com/qhamza1" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      <span class="t"><small data-i18n="pill.github">GitHub</small><span class="h">github.com/qhamza1</span></span><span class="sr" data-i18n="sr.newtab"> (opens in a new tab)</span>
+    </a>
+    <a class="pill" href="https://instagram.com/q_7vmza" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+      <span class="t"><small data-i18n="pill.insta">Instagram</small><span class="h">@q_7vmza</span></span><span class="sr" data-i18n="sr.newtab"> (opens in a new tab)</span>
+    </a>
+    <a class="pill" href="https://linktr.ee/Q_HAMZA" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22V10"/><path d="M12 10V2.5"/><path d="M12 10 5.5 3.5"/><path d="M12 10l6.5-6.5"/><path d="M12 10H4"/><path d="M12 10h8"/></svg>
+      <span class="t"><small data-i18n="pill.linktree">Linktree</small><span class="h">linktr.ee/Q_HAMZA</span></span><span class="sr" data-i18n="sr.newtab"> (opens in a new tab)</span>
+    </a>
+  </div>
+  <button class="copy" type="button" id="copy" hidden>Copy email</button>
+  <span class="sr" role="status" aria-live="polite" id="copy-status"></span>
+  <small><bdi dir="ltr">&copy; 2026 Hamza Yousrey</bdi></small>
+</footer>
+
+<script>
+(function(){
+  var AR={"tag.rtl---arabic": "RTL / عربي", "tag.e-commerce": "تجارة إلكترونية", "tag.bilingual": "ثنائي اللغة", "tag.client-work": "عمل لعميل", "tag.concept": "فكرة", "tag.payments-flow": "مسار الدفع", "tag.digital-menu": "منيو رقمي", "tag.business-site": "موقع شركة", "skip": "تخطي إلى المشاريع", "nav.cta": "تواصل معي", "hero.small": "مطوّر واجهات أمامية &middot; مصر", "hero.h1": "أبني مواقع<br><span>يستخدمها الناس فعلاً.<\/span>", "hero.p": "HTML وCSS وJavaScript. مشاريع منشورة فعلاً، من متجر ملابس إلى منيو مطعم إلى نظام دفع.", "label": "أعمال مختارة (6)", "f1.h": "الأسلوب", "f1.p": "موبايل أولاً، سهل القراءة، وسريع التحميل.", "f2.h": "الأدوات", "f2.p": "HTML وCSS وJavaScript، والنشر على Vercel.", "f3.h": "اللغات", "f3.p": "العربية والإنجليزية، مع دعم تخطيطات RTL.", "about.h": "مطوّر واجهات أمامية يُنجز عمله.", "about.p": "أصمم وأبني المواقع من البداية للنهاية: التخطيط والتفاعل والتجاوب مع الشاشات والنشر. أعمالي منشورة فعلاً، فيهمني سرعة التحميل، ووضوح الموقع على الموبايل، وسهولة الطلب أو الوصول لأي شيء.", "skill.resp": "تصميم متجاوب", "contact.h": "لنبنِ معاً <span>شيئاً مميزاً.<\/span>", "sr.newtab": " (يفتح في تبويب جديد)", "pill.email": "الإيميل", "pill.github": "جيت هاب", "pill.insta": "إنستجرام", "pill.linktree": "لينك تري", "doc.title": "حمزة يسري | مطوّر واجهات أمامية", "doc.desc": "حمزة يسري مطوّر واجهات أمامية من مصر، يبني مواقع سريعة وواضحة بـ HTML وCSS وJavaScript. شاهد المشاريع المنشورة وتواصل معي.", "p01.kind": "متجر إلكتروني", "p01.desc": "متجر إلكتروني لعلامة هوديز دفعة التخرج. عربي أولاً، مع طباعة الاسم وثلاث طرق دفع وطلب عبر واتساب.", "p01.cta": "الموقع المباشر", "p01.alt_d": "موقع Onefournine على الكمبيوتر: علبة هدية سوداء بشعار العلامة على خلفية داكنة ضبابية", "p01.alt_m": "موقع Onefournine على الموبايل", "p02.kind": "منيو مطعم", "p02.desc": "موقع منيو لمطعم عميل. هوية جريئة بالأحمر والأسود، ومنيو ثنائي اللغة بالعربية والإنجليزية بالمكونات والأحجام والأسعار.", "p02.cta": "الموقع المباشر", "p02.alt_d": "موقع Torped على الكمبيوتر: صفحة رئيسية بالأحمر والأسود بعنوان Terminate your hunger", "p02.alt_m": "موقع Torped على الموبايل", "p03.kind": "فكرة", "p03.desc": "منيو كافيه: منيو رقمي لمجمع كافيهات. عربي وإنجليزي، ثيم داكن هادئ، أقسام بصور المنتجات وبحث. صممته بنفسي كعرض تقديمي .", "p03.cta": "الفكرة المباشرة", "p03.alt_d": "فكرة Grand Cafe على الكمبيوتر: منيو عربي داكن مع بحث وأقسام المشروبات", "p03.alt_m": "فكرة Grand Cafe على الموبايل: منيو عربي بأقسام وصور المنتجات", "p04.kind": "موقع استوديو", "p04.desc": "موقع استوديو لدعوات إلكترونية مخصصة. أربع باقات من 499 إلى 1,499 جنيه، ملخص الطلب، اختيار وسيلة الدفع ورفع الإيصال للمراجعة اليدوية. عربي RTL، ذهبي على أسود.", "p04.cta": "الموقع المباشر", "p04.alt_d": "موقع Hamza Payment على الكمبيوتر: صفحة عربية ذهبية على أسود لدعوات إلكترونية مخصصة", "p04.alt_m": "موقع Hamza Payment على الموبايل", "p05.kind": "فكرة", "p05.desc": "فكرة: منيو رقمي لـ Lazord Coffee في كفر الشيخ. عربي وإنجليزي، بحث، شريط للأصناف المميزة وأقسام المشروبات بعدد الأصناف. صممته علي حسب اختيار العميل.", "p05.cta": "الفكرة المباشرة", "p05.alt_d": "فكرة Lazord Menu على الكمبيوتر: منيو قهوة داكن بصورة آيس كوفي وبحث وأصناف مميزة وبطاقات الأقسام", "p05.alt_m": "فكرة Lazord Menu على الموبايل: بانر آيس كوفي وبحث وأصناف مميزة وبطاقات أقسام بعدد الأصناف", "p06.kind": "موقع شركة", "p06.desc": "موقع لورشة مطابخ ألومنيوم. عربي RTL، بشريط متحرك وفيديو افتتاحي وأقسام للخامات وحلول المطابخ ومعرض الأعمال والتقييمات والتواصل.", "p06.cta": "الموقع المباشر", "p06.alt_d": "موقع Talya Mital على الكمبيوتر: صفحة عربية داكنة بشريط تنقل وشريط متحرك ومشغل فيديو افتتاحي", "p06.alt_m": "موقع Talya Mital على الموبايل: هيدر عربي وشريط متحرك ومشغل فيديو افتتاحي"};
+  var root=document.documentElement;
+  var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+  var ease=function(x){return 1-Math.pow(1-x,3)};
+  var smooth=function(x){return x*x*(3-2*x)};
+  var all=function(s){return [].slice.call(document.querySelectorAll(s))};
+
+  /* ---------- language (English / Arabic) ---------- */
+  var S={
+    en:{copy:'Copy email',copied:'Copied',ok:'Email address copied',fail:'Copy failed',failmsg:'Could not copy, please select the address',sw:'Switch to Arabic',btn:'العربية',btnLang:'ar'},
+    ar:{copy:'نسخ الإيميل',copied:'تم النسخ',ok:'تم نسخ الإيميل',fail:'تعذّر النسخ',failmsg:'تعذّر النسخ، حدّد العنوان يدوياً',sw:'التبديل إلى الإنجليزية',btn:'English',btnLang:'en'}
+  };
+  var titleEn=document.title,metaEl=document.querySelector('meta[name="description"]'),descEn=metaEl.getAttribute('content');
+  var btnLang=document.getElementById('lang'),copyBtn=document.getElementById('copy'),msg=document.getElementById('copy-status');
+  var queued=false;
+
+  function applyLang(l){
+    var ar=l==='ar',s=S[l];
+    root.lang=l;root.dir=ar?'rtl':'ltr';
+    if(ar&&window.hyFont)window.hyFont();
+    all('[data-i18n]').forEach(function(el){
+      if(el.__en===undefined)el.__en=el.innerHTML;
+      var k=el.getAttribute('data-i18n');
+      if(AR[k]!==undefined)el.innerHTML=ar?AR[k]:el.__en;
+    });
+    all('[data-i18n-alt]').forEach(function(el){
+      if(el.__en===undefined)el.__en=el.getAttribute('alt');
+      var k=el.getAttribute('data-i18n-alt');
+      if(AR[k]!==undefined)el.setAttribute('alt',ar?AR[k]:el.__en);
+    });
+    document.title=ar?AR['doc.title']:titleEn;
+    metaEl.setAttribute('content',ar?AR['doc.desc']:descEn);
+    btnLang.textContent=s.btn;btnLang.setAttribute('lang',s.btnLang);btnLang.setAttribute('aria-label',s.sw);
+    if(copyBtn)copyBtn.textContent=s.copy;
+    request();
+  }
+  btnLang.addEventListener('click',function(){
+    var l=root.lang==='ar'?'en':'ar';
+    applyLang(l);
+    try{localStorage.setItem('hy-lang',l)}catch(e){}
+  });
+
+  /* ---------- scroll-driven project stages ---------- */
+  var pin=window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 560px)');
+  var stages=all('[data-p]').map(function(p){return {p:p,s:p.querySelector('.stage')}});
+  var props=['--t','--enter','--e2','--pan','--txt'];
+
+  function paint(){
+    queued=false;
+    if(!pin.matches)return;
+    var vh=window.innerHeight;
+    stages.forEach(function(o){
+      var r=o.p.getBoundingClientRect();
+      if(r.bottom<-vh*.25||r.top>vh*1.25)return;
+      var sh=o.s.offsetHeight||vh,span=Math.max(1,r.height-sh);
+      var t=clamp(-r.top/span,0,1);
+      var enter=ease(clamp((sh-r.top)/sh,0,1));
+      var e2=ease(clamp((t-.03)/.28,0,1));
+      var pan=smooth(clamp((t-.1)/.8,0,1));
+      var txt=Math.min(clamp((sh*.85-r.top)/(sh*.5),0,1),t>.9?clamp((1-t)*10,0,1):1);
+      var st=o.s.style;
+      st.setProperty('--t',t.toFixed(4));
+      st.setProperty('--enter',enter.toFixed(4));
+      st.setProperty('--e2',e2.toFixed(4));
+      st.setProperty('--pan',pan.toFixed(4));
+      st.setProperty('--txt',txt.toFixed(4));
+    });
+  }
+  function request(){if(!queued){queued=true;requestAnimationFrame(paint)}}
+  function reset(){stages.forEach(function(o){props.forEach(function(k){o.s.style.removeProperty(k)})})}
+  function mode(){if(pin.matches){request()}else{reset()}}
+
+  window.addEventListener('scroll',request,{passive:true});
+  window.addEventListener('resize',request);
+  window.addEventListener('orientationchange',request);
+  if(pin.addEventListener){pin.addEventListener('change',mode)}else if(pin.addListener){pin.addListener(mode)}
+
+  /* hero cards jump into the pinned project at a point where everything is visible */
+  var reduceMq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  all('[data-go]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var p=document.getElementById(a.getAttribute('href').slice(1));
+      if(!p)return;
+      e.preventDefault();
+      var top=p.getBoundingClientRect().top+window.pageYOffset;
+      var s=p.querySelector('.stage');
+      var y=pin.matches?top+(p.offsetHeight-s.offsetHeight)*.32:top-64;
+      window.scrollTo({top:y,behavior:reduceMq.matches?'auto':'smooth'});
+    });
+  });
+
+  /* reveal on scroll */
+  var rv=all('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
+    rv.forEach(function(el){io.observe(el)});
+  }else{rv.forEach(function(el){el.classList.add('on')})}
+
+  /* copy email */
+  if(copyBtn&&navigator.clipboard&&navigator.clipboard.writeText){
+    copyBtn.hidden=false;
+    copyBtn.addEventListener('click',function(){
+      var s=S[root.lang==='ar'?'ar':'en'];
+      navigator.clipboard.writeText('hvmzah7m@gmail.com').then(function(){
+        copyBtn.textContent=s.copied;msg.textContent=s.ok;
+      },function(){
+        copyBtn.textContent=s.fail;msg.textContent=s.failmsg;
+      });
+      setTimeout(function(){copyBtn.textContent=S[root.lang==='ar'?'ar':'en'].copy;msg.textContent=''},2200);
+    });
+  }
+
+  applyLang(root.lang==='ar'?'ar':'en');
+  mode();
+})();
+</script>
+</body>
+</html>
